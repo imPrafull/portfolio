@@ -1,0 +1,21 @@
+.footer { border-top: 1px solid var(--line); }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: calc(var(--container) + 2 * var(--space-6));
+  margin: 0 auto;
+  padding: 20px 24px;
+  color: var(--faint);
+  font-size: var(--fs-meta);
+}
+
+.links {
+  display: flex;
+  gap: 18px;
+}
+
+.links a { color: var(--muted); }
+.links a:hover { color: var(--accent); }

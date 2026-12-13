@@ -1,25 +1,31 @@
-import { register } from 'swiper/element/bundle';
-
-import About from './components/About';
-import ExperienceSection from './components/ExperienceSection';
-import MainNavigation from './components/MainNavigation';
-import ProjectsSection from './components/ProjectsSection';
-import SkillSection from './components/SkillSection';
-import Shortcuts from './components/Shortcuts';
-
-// register Swiper custom elements
-register();
+import AboutToolbox from './components/AboutToolbox';
+import Contact from './components/Contact';
+import Experience from './components/Experience';
+import Hero from './components/Hero';
+import MobileActionBar from './components/MobileActionBar';
+import Projects from './components/Projects';
+import SectionTabs from './components/SectionTabs';
+import SiteFooter from './components/SiteFooter';
+import SiteHeader from './components/SiteHeader';
+import useActiveSection from './hooks/useActiveSection';
 
 function App() {
+  const activeSection = useActiveSection();
+
   return (
-    <div className="App">
-      <Shortcuts />
-      <MainNavigation />
-      <About />
-      <SkillSection />
-      <ExperienceSection />
-      <ProjectsSection />
-    </div>
+    <>
+      <SiteHeader activeSection={activeSection} />
+      <main className="container">
+        <Hero />
+        <SectionTabs activeSection={activeSection} />
+        <Experience />
+        <Projects />
+        <AboutToolbox />
+        <Contact />
+      </main>
+      <SiteFooter />
+      <MobileActionBar />
+    </>
   );
 }
 

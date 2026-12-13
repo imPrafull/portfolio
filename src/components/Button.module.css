@@ -1,8 +1,40 @@
-.btn {
-    background-color: var(--primary);
-    color: var(--primary-contrast);
-    font-weight: 700;
-    padding: .82rem clamp(1.5rem, 4vw, 3rem);
-    border-radius: 2rem;
-    box-shadow: var(--box-shadow);
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-body);
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.primary,
+.primary:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 500;
+}
+
+.ghost {
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+}
+
+.ghost:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:hover { transform: translateY(-1px); }
+}
+
+@media (max-width: 640px) {
+  .button { height: 44px; }
 }

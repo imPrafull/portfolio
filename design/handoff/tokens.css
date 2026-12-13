@@ -1,0 +1,90 @@
+/*
+ * Portfolio design tokens: "Mono Studio" (Variant A, Hero 3).
+ * Drop-in replacement for the :root block in src/index.css.
+ * Light theme is the default; dark theme applies with <html data-theme="dark">.
+ * When no theme has been saved, follow the OS preference (see DESIGN_HANDOFF.md §6).
+ */
+
+:root {
+  /* Colour: neutrals */
+  --bg: #F6F6F4;            /* page background */
+  --surface: #FFFFFF;       /* cards, chips, nav pill, contact card */
+  --sunken: #EFEFEC;        /* image placeholders, secondary button fill (mobile) */
+  --line: #E3E3DF;          /* hairlines, borders */
+  --line-strong: #CFCFCA;   /* ghost-button border, hover border, glance top rule */
+
+  /* Colour: text */
+  --text: #18181B;          /* primary text, headings */
+  --muted: #5A5A62;         /* body copy, secondary text */
+  --faint: #76767E;         /* meta: dates, labels, captions */
+
+  /* Colour: brand */
+  --accent: #1D5FD1;        /* name in headline, "@ Company", focus ring, link hover */
+  --accent-soft: #E7EEFB;   /* reserved: subtle accent fills */
+  --ink: #18181B;           /* primary button fill */
+  --on-ink: #FFFFFF;        /* primary button text */
+  --ok: #1E8E4E;            /* status dot (clock chip, LIVE badge) */
+
+  /* Effects */
+  --shadow-1: 0 1px 2px rgba(24, 24, 27, .06), 0 4px 16px -8px rgba(24, 24, 27, .10);
+  --shadow-float: 0 8px 24px -10px rgba(0, 0, 0, .25); /* mobile bottom bar only */
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;      /* display, h1–h3 */
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* UI + body */
+
+  --fs-display: 48px;   --lh-display: 1.05;  --ls-display: -0.03em;  /* h1 desktop */
+  --fs-display-m: 34px; --lh-display-m: 1.08;                        /* h1 mobile */
+  --fs-h2-cta: 24px;                                                 /* "Let's build something." (sans 700, -0.02em) */
+  --fs-section: 18px;                                                /* section titles (mono 600) */
+  --fs-h3: 16px;                                                     /* role titles (sans 600, -0.01em) */
+  --fs-project: 19px;                                                /* project card titles (mono 600) */
+  --fs-body-lg: 15px;  --lh-body: 1.75;                              /* hero intro */
+  --fs-body: 13px;     --lh-body-sm: 1.7;                            /* descriptions */
+  --fs-meta: 12px;                                                   /* dates, nav, footer */
+  --fs-tag: 11px;                                                    /* chips, labels */
+
+  /* Spacing: 4px base */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-14: 56px; --space-16: 64px;
+
+  /* Radius */
+  --radius-sm: 4px;   /* chips, tags, thumbnails */
+  --radius-md: 6px;   /* buttons, clock chip, rows */
+  --radius-lg: 8px;   /* cards, contact panel */
+  --radius-xl: 10px;  /* mobile floating bottom bar */
+
+  /* Layout */
+  --container: 1120px;     /* max content width (plus 24px side padding) */
+  --nav-h: 56px;
+
+  /* Motion */
+  --dur-fast: .15s;   /* buttons, links */
+  --dur-med: .2s;     /* card border/shadow */
+  --dur-slow: .4s;    /* image zoom */
+  --ease: ease;
+}
+
+[data-theme="dark"] {
+  --bg: #0E0E10;
+  --surface: #16161A;
+  --sunken: #1C1C21;
+  --line: #26262C;
+  --line-strong: #34343B;
+  --text: #ECECEE;
+  --muted: #A3A3AC;
+  --faint: #8A8A93;
+  --accent: #7AA5FF;
+  --accent-soft: #1A2440;
+  --ink: #ECECEE;
+  --on-ink: #0E0E10;
+  --ok: #3CCB7F;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 20px -10px rgba(0, 0, 0, .6);
+}
+
+/* Global interaction states */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
