@@ -1,0 +1,11 @@
+.copy {
+  gap: 10px;
+  padding: 0 14px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.status {
+  color: var(--accent);
+  font-size: 11px;
+}

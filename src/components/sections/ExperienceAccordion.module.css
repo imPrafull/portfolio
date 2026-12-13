@@ -1,0 +1,54 @@
+.accordion { margin-top: 8px; }
+.accordion li { border-bottom: 1px dashed var(--line); }
+
+.accordion button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 0;
+  font-weight: 400;
+  text-align: left;
+}
+
+.summary {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.summaryCompany {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.summaryRole {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sign {
+  color: var(--faint);
+  font-size: 16px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.panel[hidden] { display: none; }
+
+.stackLine {
+  color: var(--accent);
+  font-size: 11px;
+  line-height: normal;
+}

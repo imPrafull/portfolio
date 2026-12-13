@@ -1,70 +1,63 @@
-# Getting Started with Create React App
+# Prafull Sakpal: portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio site, live at [prafull-sakpal.netlify.app](https://prafull-sakpal.netlify.app).
 
-## Available Scripts
+Built with [Next.js](https://nextjs.org) (App Router), React, TypeScript and CSS Modules.
 
-In the project directory, you can run:
+## Getting started
 
-### `npm start`
+You need Node.js 24.15 or later in the 24.x line, or 26 or later.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm install
+npm run dev
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Then open [http://localhost:3000](http://localhost:3000).
 
-### `npm test`
+## Scripts
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production (also checks types) |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Check types without building |
+| `npm test` | Run the tests once (`npm run test:watch` to watch) |
 
-### `npm run build`
+## Project structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+src/
+  app/          Root layout, the page, global styles and design tokens, SEO files (sitemap, robots, manifest)
+  components/
+    layout/     Header, navigation, footer, mobile action bar
+    sections/   Page sections, in page order: Hero, Experience, Projects, AboutToolbox, Contact
+    ui/         Small shared components
+  data/         All site content
+  hooks/        Shared client-side hooks
+  lib/          Site URL and theme logic
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Updating content
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Text, links, jobs, projects and skills are in `src/data/`. Project images go in `src/assets/projects/` and are imported in `src/data/projects.ts`. The résumé is `public/resume-prafull-sakpal.pdf`.
 
-### `npm run eject`
+### Conventions
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Components are Server Components unless they need the browser. Those start with `'use client'` and are kept small, such as the theme toggle and the clock.
+- Colours, type and spacing come from the design tokens in `src/app/globals.css`.
+- The layout changes at 900px (tablet) and 640px (mobile). The `only-desktop` and `only-mobile` classes show content in one layout only.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Environment variables
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+| Variable | Required | Purpose |
+|---|---|---|
+| `SITE_URL` | No | Public address of the site, used for canonical URLs, social previews and the sitemap. Defaults to the Netlify address. |
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+To override it locally, copy `.env.example` to `.env.local`.
 
-## Learn More
+## Deployment
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The site is hosted on Netlify. `netlify.toml` holds the build settings, and Netlify's Next.js adapter is applied automatically. If the domain changes, set `SITE_URL` in Netlify's environment variables and redeploy.
