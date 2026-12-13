@@ -1,0 +1,18 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--fs-tag);
+  line-height: 1;
+}
+
+.color {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+}

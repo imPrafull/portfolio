@@ -1,0 +1,35 @@
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.tabs ul {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 0 16px;
+  font-size: 12px;
+  scrollbar-width: none;
+}
+
+.tabs ul::-webkit-scrollbar { display: none; }
+
+.tabs a {
+  display: block;
+  min-height: 44px;
+  padding: 13px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+}
+
+.tabs a[aria-current] {
+  border-bottom-color: var(--text);
+  color: var(--text);
+}
+
+/* The list scrolls, which would clip an outer focus ring. */
+.tabs a:focus-visible { outline-offset: -2px; }
