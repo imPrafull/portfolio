@@ -1,0 +1,91 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: calc(var(--container) + 2 * var(--space-6));
+  height: var(--nav-h);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.divider {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
+
+@media (max-width: 900px) {
+  .city { display: none; }
+}
+
+/* The nav needs the full row here, so the clock makes way until the mobile header takes over. */
+@media (min-width: 640.02px) and (max-width: 720px) {
+  .clock,
+  .divider { display: none; }
+}
+
+@media (max-width: 640px) {
+  .header { position: static; }
+  .row { padding: 0 16px; }
+  .tools { gap: 8px; }
+
+  .clock {
+    gap: 6px;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 11px;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .divider { display: none; }
+}

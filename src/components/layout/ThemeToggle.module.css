@@ -1,0 +1,44 @@
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--muted);
+  transition:
+    transform var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.toggle:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.toggle svg {
+  width: 15px;
+  height: 15px;
+}
+
+:global([data-theme='dark']) .moon,
+:global(:root:not([data-theme='dark'])) .sun { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .toggle:hover { transform: translateY(-1px); }
+}
+
+@media (max-width: 640px) {
+  .toggle {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+  }
+
+  .toggle svg {
+    width: 17px;
+    height: 17px;
+  }
+}
